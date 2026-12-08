@@ -26,8 +26,8 @@ static void InitImGui() {
 
 struct ScannerRow {
     uintptr_t address;
-    scanengine::ValueType type;
-    scanengine::RegionType region;
+    ValueType type;
+    RegionType region;
     std::string valueText;
 };
 
@@ -57,58 +57,58 @@ static void SetStatus(const char* format, ...) {
     va_end(args);
 }
 
-static const char* RegionLabelText(scanengine::RegionType region) {
+static const char* RegionLabelText(RegionType region) {
     const int index = static_cast<int>(region);
     if (index < 0 || index >= 16) return "OTHER";
     return kRegionLabels[index];
 }
 
-static size_t ValueSizeOf(scanengine::ValueType type) {
+static size_t ValueSizeOf(ValueType type) {
     switch (type) {
-        case scanengine::ValueType::Byte: return 1;
-        case scanengine::ValueType::Word: return 2;
-        case scanengine::ValueType::Float:
-        case scanengine::ValueType::DWord: return 4;
-        case scanengine::ValueType::QWord:
-        case scanengine::ValueType::Double: return 8;
+        case ValueType::Byte: return 1;
+        case ValueType::Word: return 2;
+        case ValueType::Float:
+        case ValueType::DWord: return 4;
+        case ValueType::QWord:
+        case ValueType::Double: return 8;
     }
     return 4;
 }
 
-static std::string FormatValueBytes(const uint8_t* bytes, scanengine::ValueType type) {
+static std::string FormatValueBytes(const uint8_t* bytes, ValueType type) {
     char buf[64];
     switch (type) {
-        case scanengine::ValueType::Byte: {
+        case ValueType::Byte: {
             uint8_t v;
             memcpy(&v, bytes, sizeof(v));
             snprintf(buf, sizeof(buf), "%u", static_cast<unsigned>(v));
             break;
         }
-        case scanengine::ValueType::Word: {
+        case ValueType::Word: {
             int16_t v;
             memcpy(&v, bytes, sizeof(v));
             snprintf(buf, sizeof(buf), "%d", static_cast<int>(v));
             break;
         }
-        case scanengine::ValueType::QWord: {
+        case ValueType::QWord: {
             int64_t v;
             memcpy(&v, bytes, sizeof(v));
             snprintf(buf, sizeof(buf), "%lld", static_cast<long long>(v));
             break;
         }
-        case scanengine::ValueType::Float: {
+        case ValueType::Float: {
             float v;
             memcpy(&v, bytes, sizeof(v));
             snprintf(buf, sizeof(buf), "%g", static_cast<double>(v));
             break;
         }
-        case scanengine::ValueType::Double: {
+        case ValueType::Double: {
             double v;
             memcpy(&v, bytes, sizeof(v));
             snprintf(buf, sizeof(buf), "%g", v);
             break;
         }
-        case scanengine::ValueType::DWord:
+        case ValueType::DWord:
         default: {
             int32_t v;
             memcpy(&v, bytes, sizeof(v));
@@ -119,16 +119,16 @@ static std::string FormatValueBytes(const uint8_t* bytes, scanengine::ValueType 
     return buf;
 }
 
-static bool ParseValueToBytes(const char* text, scanengine::ValueType type, uint8_t* out) {
+static bool ParseValueToBytes(const char* text, ValueType type, uint8_t* out) {
     char* end = nullptr;
     memset(out, 0, 8);
     switch (type) {
-        case scanengine::ValueType::Float: {
+        case ValueType::Float: {
             float v = strtof(text, &end);
             memcpy(out, &v, sizeof(v));
             break;
         }
-        case scanengine::ValueType::Double: {
+        case ValueType::Double: {
             double v = strtod(text, &end);
             memcpy(out, &v, sizeof(v));
             break;
@@ -193,8 +193,8 @@ static void DrawMenu() {
         ImGui::EndCombo();
     }
 
-    const scanengine::ValueType valueType = static_cast<scanengine::ValueType>(typeIndex);
-    const scanengine::RegionType regionType = static_cast<scanengine::RegionType>(regionIndex);
+    const ValueType valueType = static_cast<ValueType>(typeIndex);
+    const RegionType regionType = static_cast<RegionType>(regionIndex);
     const float buttonWidth =
         (ImGui::GetContentRegionAvail().x - ImGui::GetStyle().ItemSpacing.x * 2.0f) / 3.0f;
 
