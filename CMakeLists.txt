@@ -27,6 +27,7 @@ set(CPP_FLAGS
 
 add_library(Demo SHARED
     ${JNI_PATH}/main.cpp
+    ${JNI_PATH}/Includes/ScanEngine.cpp
     ${JNI_PATH}/ImGui/imgui.cpp
     ${JNI_PATH}/ImGui/imgui_draw.cpp
     ${JNI_PATH}/ImGui/imgui_widgets.cpp
